@@ -1,0 +1,123 @@
+:root {
+    --bg1: #060816;
+    --bg2: #1d4ed8;
+    --bg3: #7c3aed;
+    --text: #f8fafc;
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    background-size: 200% 200%;
+    animation: backgroundShift 12s ease infinite;
+    transition: background 1.2s ease;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.28), transparent 24%),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.22), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.48), transparent 42%);
+    opacity: 0.95;
+    transition: background 0.35s ease;
+}
+
+.scene {
+    padding: 30px 16px;
+}
+
+.glass-card {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 24px;
+    background: rgba(8, 15, 35, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(16px);
+    transition: transform 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(147, 197, 253, 0.7);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.58);
+}
+
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 55%);
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 2.4rem;
+}
+
+h1 span,
+h3 span {
+    color: #93c5fd;
+}
+
+p {
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+img {
+    width: 100%;
+    max-width: 420px;
+    margin: 12px 0;
+    border-radius: 16px;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+img:hover {
+    transform: scale(1.02);
+    filter: brightness(1.08);
+}
+
+iframe {
+    margin-top: 18px;
+}
+
+@keyframes backgroundShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@media (max-width: 640px) {
+    .glass-card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+}
